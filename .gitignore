@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+fixtures/*.json
+.data/
+dist/
+docker-compose.override.yml
+.claude/
