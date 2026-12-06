@@ -14,4 +14,5 @@ ENV NODE_ENV=production
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
+COPY db/schema.sql ./dist/worker/schema.sql
 CMD ["node", "dist/worker/index.js"]

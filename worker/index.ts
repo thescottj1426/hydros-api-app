@@ -19,7 +19,9 @@ import {
   type OverridesDocument,
   type StateDocument,
 } from "../src/hydros.js";
-import { pool, query, queryOne, withTransaction } from "../src/lib/db.js";
+import { applySchema, pool, query, queryOne, withTransaction } from "../src/lib/db.js";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import { getOrRenewSession } from "../src/lib/session/mint.js";
 import {
   deriveBarrierEvents,
@@ -290,6 +292,9 @@ function startHttpServer(deviceId: string): void {
 // ─── Entry point ────────────────────────────────────────────────────────────────
 
 async function main(): Promise<void> {
+  const here = dirname(fileURLToPath(import.meta.url));
+  await applySchema(join(here, "schema.sql"));
+
   const device = await getOrCreateDevice();
   console.log(`[worker] device "${THING_NAME}" -> ${device.id}`);
 

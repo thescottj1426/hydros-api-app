@@ -1,6 +1,17 @@
+import { readFileSync } from "node:fs";
 import { Pool, type PoolClient } from "pg";
 
 export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+/**
+ * Applies db/schema.sql on every boot. Safe to run unconditionally: every statement in it
+ * is CREATE TABLE/INDEX IF NOT EXISTS. This is what lets any host (NAS, laptop, CI) stand up
+ * a fresh Postgres without a separate migration step or a bind-mounted init script.
+ */
+export async function applySchema(schemaPath: string): Promise<void> {
+  const sql = readFileSync(schemaPath, "utf8");
+  await pool.query(sql);
+}
 
 export async function query<T = Record<string, unknown>>(
   sql: string,

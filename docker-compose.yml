@@ -51,8 +51,13 @@ services:
 
   # The recorder. Exactly ONE worker, ever — two would double-poll the tank and burn the
   # 5/hour mint budget twice over.
+  #
+  # Image is built in CI (.github/workflows/worker-image.yml) and pushed to GHCR, not built
+  # here — building on the deploy host contends with whatever else that host is running.
+  # For local dev, override `image:` with `build: .` in docker-compose.override.yml instead
+  # of editing this file.
   worker:
-    build: .
+    image: ghcr.io/thescottj1426/hydros-worker:latest
     restart: unless-stopped
     env_file: .env
     environment:
