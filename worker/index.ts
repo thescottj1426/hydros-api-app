@@ -266,6 +266,14 @@ function startHttpServer(deviceId: string): void {
         );
         return;
       }
+      if (req.url === "/device") {
+        const device = await queryOne<{ overrideMetadata: unknown; configNum: number | null }>(
+          `SELECT "overrideMetadata", "configNum" FROM "Device" WHERE "id" = $1`,
+          [deviceId]
+        );
+        res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(device));
+        return;
+      }
       if (req.url === "/health") {
         const device = await queryOne<{ lastPollAt: string | null; lastPollOk: boolean | null }>(
           `SELECT "lastPollAt", "lastPollOk" FROM "Device" WHERE "id" = $1`,
